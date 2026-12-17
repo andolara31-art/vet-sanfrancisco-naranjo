@@ -100,7 +100,6 @@ export default function HoursLocation() {
             transition={{ duration: 0.7 }}
             className="card overflow-hidden flex flex-col"
           >
-            {/* Map placeholder */}
             <div className="relative h-64 md:h-72 bg-gradient-to-br from-vet-green/20 via-vet-blue/10 to-vet-beige flex items-center justify-center overflow-hidden">
               <svg
                 viewBox="0 0 400 300"

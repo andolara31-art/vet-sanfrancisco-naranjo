@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Phone, Menu, X, Calendar } from 'lucide-react'
 import Logo from './Logo'
@@ -15,6 +15,18 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setOpen(false)
+      menuButton.current?.focus()
+    }
+    document.addEventListener('keydown', onKeyDown)
+    return () => document.removeEventListener('keydown', onKeyDown)
+  }, [open])
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -64,7 +76,9 @@ export default function Navbar() {
         <button
           onClick={() => setOpen((v) => !v)}
           className="lg:hidden w-11 h-11 flex items-center justify-center rounded-full bg-vet-gray text-vet-green-dark"
-          aria-label="Menú"
+          ref={menuButton}
+          aria-expanded={open}
+          aria-label={open ? 'Cerrar menú' : 'Abrir menú'}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>

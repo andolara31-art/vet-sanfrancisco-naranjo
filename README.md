@@ -1,45 +1,37 @@
-# Clínica Veterinaria San Francisco de Asís
+# Clínica Veterinaria Occivet
 
-Sitio web oficial de la **Clínica Veterinaria San Francisco de Asís** en Naranjo, Alajuela.
-"El bienestar animal del cantón de Naranjo."
+Sitio de una clínica veterinaria de Naranjo, Alajuela. Reúne servicios, horarios y ubicación con accesos a llamada, WhatsApp y consulta por formulario.
 
-## Stack
+[Abrir demo](https://vet-sanfrancisco-naranjo.vercel.app) · [Vista móvil](docs/preview/mobile.jpg)
 
-- **React 18** + **TypeScript** + **Vite**
-- **Tailwind CSS** con paleta veterinaria (verde `#2E7D32`, azul confianza `#1565C0`, beige `#FFF8E7`)
-- **Framer Motion** para animaciones (parallax, scroll reveal, micro-interactions)
-- **Lucide React** para iconografía
-- **Web3Forms** para el formulario de contacto
-- Tipografía **Playfair Display** (titulares) + **DM Sans** (cuerpo)
+![Vista de Clínica Veterinaria Occivet](docs/preview/desktop.jpg)
 
-## Secciones
+## De la consulta al contacto
 
-1. Navbar fijo con teléfono visible y CTA de agenda
-2. Hero con parallax y tarjetas flotantes
-3. 6 servicios clínicos con iconos y hover animado
-4. ¿Por qué elegirnos? con estadísticas reales
-5. Horarios + ubicación con marcador animado
-6. Galería con grid asimétrico
-7. Testimonios con ratings
-8. CTA de WhatsApp con fondo gradiente
-9. Formulario Web3Forms (nombre, teléfono, mascota, motivo, mensaje)
-10. Footer + botón WhatsApp flotante
+Los datos de la clínica y los enlaces de contacto se centralizan en [constants.ts](src/lib/constants.ts). [HoursLocation.tsx](src/components/HoursLocation.tsx) destaca el horario correspondiente al día de la semana.
 
-## Datos de contacto
+En [Contact.tsx](src/components/Contact.tsx) el tipo de mascota se elige con controles de selección agrupados bajo una misma pregunta. La consulta se envía con Web3Forms. Si el envío falla, los campos conservan su contenido para volver a intentarlo.
 
-- **Clínica:** 2451-8306
-- **WhatsApp / Emergencias:** 8639-8306
-- **Dirección:** Sureste del Ministerio de Salud, Naranjo, Alajuela
+**Tecnologías** · React, TypeScript, Tailwind CSS, Framer Motion y Vite.
 
-## Desarrollo
+## Desarrollo local
 
-```bash
-npm install
-npm run dev     # http://localhost:5173
-npm run build   # producción
-npm run preview # preview del build
+Con Node.js 24 y npm, ejecutá estos comandos desde la raíz del repositorio.
+
+```sh
+npm ci
+npm run dev
+```
+
+## Verificación
+
+La compilación incluye la comprobación de tipos. Para probar el formulario sin enviar consultas reales, simulá las respuestas de Web3Forms.
+
+```sh
+npm run build
+npm run preview
 ```
 
 ## Créditos
 
-Fotografías de muestra: Unsplash (reemplazar con fotografías reales de la clínica antes de producción).
+Fotografías de muestra de Unsplash.

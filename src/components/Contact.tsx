@@ -129,7 +129,7 @@ export default function Contact() {
                 <input
                   required
                   type="text"
-                  name="nombre"
+                  name="nombre" autoComplete="name"
                   placeholder="Tu nombre"
                   className="w-full px-4 py-3 rounded-xl border border-black/10 bg-vet-gray focus:bg-white focus:border-vet-green focus:ring-2 focus:ring-vet-green/20 outline-none transition"
                 />
@@ -139,15 +139,15 @@ export default function Contact() {
                 <input
                   required
                   type="tel"
-                  name="telefono"
+                  name="telefono" autoComplete="tel"
                   placeholder="8888-8888"
                   className="w-full px-4 py-3 rounded-xl border border-black/10 bg-vet-gray focus:bg-white focus:border-vet-green focus:ring-2 focus:ring-vet-green/20 outline-none transition"
                 />
               </label>
             </div>
 
-            <label className="block mt-4">
-              <span className="text-sm font-semibold text-vet-text block mb-2">Tipo de mascota *</span>
+            <fieldset className="mt-4">
+              <legend className="text-sm font-semibold text-vet-text block mb-2">Tipo de mascota *</legend>
               <div className="grid grid-cols-3 gap-3">
                 {[
                   { value: 'Perro', icon: '🐕' },
@@ -156,7 +156,7 @@ export default function Contact() {
                 ].map((p) => (
                   <label
                     key={p.value}
-                    className="relative cursor-pointer flex flex-col items-center gap-1 py-4 rounded-xl border-2 border-black/10 bg-vet-gray hover:bg-white hover:border-vet-green transition has-[:checked]:border-vet-green has-[:checked]:bg-white has-[:checked]:shadow-soft"
+                    className="relative cursor-pointer flex flex-col items-center gap-1 py-4 rounded-xl border-2 border-black/10 bg-vet-gray hover:bg-white hover:border-vet-green transition has-[:checked]:border-vet-green has-[:checked]:bg-white has-[:checked]:shadow-soft focus-within:ring-2 focus-within:ring-vet-green"
                   >
                     <input
                       type="radio"
@@ -170,7 +170,7 @@ export default function Contact() {
                   </label>
                 ))}
               </div>
-            </label>
+            </fieldset>
 
             <label className="block mt-4">
               <span className="text-sm font-semibold text-vet-text block mb-2">Motivo de consulta *</span>
@@ -220,7 +220,7 @@ export default function Contact() {
             </button>
 
             {status === 'success' && (
-              <motion.div
+              <motion.div role="status"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="mt-4 flex items-start gap-3 p-4 bg-vet-green/10 border border-vet-green/20 rounded-xl text-vet-green-dark"
@@ -232,7 +232,7 @@ export default function Contact() {
               </motion.div>
             )}
             {status === 'error' && (
-              <motion.div
+              <motion.div role="alert"
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="mt-4 flex items-start gap-3 p-4 bg-red-50 border border-red-200 rounded-xl text-red-700"

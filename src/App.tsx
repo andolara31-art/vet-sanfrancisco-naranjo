@@ -14,7 +14,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-white text-vet-text antialiased">
       <Navbar />
-      <main>
+      <main className="overflow-x-clip">
         <Hero />
         <Services />
         <WhyUs />
